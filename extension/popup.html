@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn Feed Filter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="logo">in</div>
+      <div>
+        <h1>Feed Filter</h1>
+        <p class="sub">Ẩn bài gợi ý & bài không mong muốn</p>
+      </div>
+      <label class="master-switch" title="Bật/tắt toàn bộ">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="stats">
+      Đã ẩn: <b id="hiddenCount">0</b> bài trong phiên này
+    </div>
+
+    <section class="group">
+      <h2>Điều kiện lọc</h2>
+      <label class="row toggle">
+        <span>Ẩn "Recommended for you" / Suggested / Promoted</span>
+        <input type="checkbox" id="hideRecommended" />
+      </label>
+      <label class="row toggle">
+        <span>Ẩn theo danh sách tên (nameList)</span>
+        <input type="checkbox" id="hideByName" />
+      </label>
+      <label class="row toggle">
+        <span>Ẩn theo từ khóa nội dung</span>
+        <input type="checkbox" id="hideByKeyword" />
+      </label>
+      <label class="row toggle">
+        <span>Ẩn theo danh sách chặn thủ công</span>
+        <input type="checkbox" id="hideByBlockList" />
+      </label>
+      <label class="row toggle">
+        <span>Ẩn bài "câu tương tác" / listicle spam</span>
+        <input type="checkbox" id="hideSpam" />
+      </label>
+    </section>
+
+    <section class="group">
+      <h2>Danh sách chặn thủ công (theo tên)</h2>
+      <p class="hint">Mỗi tên 1 dòng. Khớp nếu tên tác giả chứa chuỗi này.</p>
+      <textarea id="userBlockList" rows="3" placeholder="Nguyen Van A&#10;Some Person"></textarea>
+    </section>
+
+    <section class="group">
+      <h2>Danh sách tên (nameList)</h2>
+      <p class="hint">Khớp theo từ. Mặc định là các họ phổ biến ở Ấn Độ.</p>
+      <textarea id="nameList" rows="4"></textarea>
+    </section>
+
+    <section class="group">
+      <h2>Từ khóa nội dung</h2>
+      <p class="hint">Mỗi từ khóa 1 dòng. Khớp nếu nội dung post chứa chuỗi.</p>
+      <textarea id="keywordList" rows="3" placeholder="hiring&#10;#opentowork"></textarea>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Lưu</button>
+      <button id="reset" class="ghost">Khôi phục mặc định</button>
+    </div>
+    <p id="status" class="status"></p>
+
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+/* Completely hide filtered posts from the LinkedIn feed */
+.li-filter-hidden {
+  display: none !important;
+}

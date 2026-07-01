@@ -1,0 +1,8 @@
+# Sample API captures (large, for reference/debugging only — not needed to build)
+result.txt
+payload.txt
+
+# OS / editor cruft
+.DS_Store
+*.log
+node_modules/
