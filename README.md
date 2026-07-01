@@ -19,7 +19,7 @@ Each post is hidden if it matches **any** enabled filter:
 | --- | --- |
 | **Recommended / Suggested / Promoted** | Posts LinkedIn auto-injects into your feed (not from your network). |
 | **Spam / engagement-bait** | Listicles and bait like *"Here are 10 websites that pay in USD"*, *"follow me for more"*, *"repost to help"*, *"that's a huge mistake"*, etc. (regex-based). |
-| **Name list** | Posts whose author name matches `nameList` (~1243 surnames common in India, matched on word boundaries). |
+| **Name list** | Posts whose author name matches `nameList` (~1467 surnames common in India, Bangladesh & Pakistan, matched on word boundaries). |
 | **Manual block list** | Posts from author names you add yourself. |
 | **Content keywords** | Posts whose text contains keywords you configure. |
 

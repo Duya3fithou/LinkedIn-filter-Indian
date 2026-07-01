@@ -177,9 +177,13 @@
   // ---- Extract post info ------------------------------------------------
 
   // Get the post's leading header text (e.g. "Recommended for you", "Promoted").
+  // The header ("Recommended for you", "Promoted", "<name> reposted this"...)
+  // always sits at the very top of the post container. We collect the first few
+  // short text snippets found there, since the exact CSS classes change often.
   function getPostHeaderText(container) {
     const parts = [];
-    // Common tracking anchors for the header in the new SDUI.
+
+    // 1) Known tracking anchors, if present.
     const headerNodes = container.querySelectorAll(
       "[data-view-name='feed-header-text'], " +
         ".update-components-header, " +
@@ -191,7 +195,29 @@
       const t = n.textContent && n.textContent.trim();
       if (t && t.length < 120) parts.push(t);
     });
-    // The header is normally at the very top of the container.
+
+    // 2) Robust fallback: walk the first short text nodes at the top of the
+    //    container (stop once we reach the author link — the header is above it).
+    const walker = document.createTreeWalker(
+      container,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          const t = node.nodeValue && node.nodeValue.trim();
+          if (!t || t.length < 3 || t.length > 60) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+    let count = 0;
+    let node;
+    while ((node = walker.nextNode()) && count < 8) {
+      count++;
+      parts.push(node.nodeValue.trim());
+    }
+
     return parts.join(" | ");
   }
 
@@ -264,12 +290,18 @@
   function reasonToHide(container) {
     if (!settings.enabled) return null;
 
-    // 1) Header "Recommended for you" / "Promoted" / "Suggested"
+    // 1) Header "Recommended for you" / "Promoted" / "Suggested".
+    //    Match per-snippet (exact or startsWith) so a stray "recommended" in the
+    //    post body does not trigger a false positive.
     if (settings.hideRecommended) {
-      const header = normalize(getPostHeaderText(container));
-      if (header) {
+      const snippets = getPostHeaderText(container)
+        .split(" | ")
+        .map((s) => normalize(s))
+        .filter(Boolean);
+      for (const snip of snippets) {
         for (const h of settings.recommendedHeaders) {
-          if (header.includes(normalize(h))) {
+          const nh = normalize(h);
+          if (snip === nh || snip.startsWith(nh)) {
             return `header: ${h}`;
           }
         }

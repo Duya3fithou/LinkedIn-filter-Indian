@@ -46,7 +46,8 @@ const LI_FILTER_DEFAULTS = {
   // Manual block list by author name.
   userBlockList: [],
 
-  // Surnames/names common in India (1243 entries). Matched on word boundaries.
+  // Surnames/names common in India + Bangladesh/Pakistan (1467 entries).
+  // Matched on word boundaries.
   nameList: [
   "kumar", "sharma", "singh", "patel", "gupta", "reddy", "rao", "das",
   "nair", "menon", "iyer", "pillai", "chopra", "kapoor", "verma", "yadav",
@@ -204,6 +205,35 @@ const LI_FILTER_DEFAULTS = {
   "motiani", "motwani", "moturi", "moudgil", "moulik", "mrig", "muddana", "mudgal",
   "mudholkar", "muduli", "mugdha", "mujumdar", "mukadam", "mukerji", "mukhi", "mukhija",
   "mukhopadhyay", "mukund", "mula",
+  // Bangladesh / Pakistan common names (surnames + given names)
+  "hossen", "hossain", "hosen", "hussein", "islam", "rahman", "rahaman", "mahmud",
+  "mahmood", "mahamud", "hasan", "hassan", "huq", "hoque", "kabir", "kobir",
+  "alam", "aalam", "miah", "mian", "miyan", "chowdury", "sarker", "sarkar",
+  "mondol", "molla", "mollah", "sheikh", "shaikh", "sikder", "sikdar", "talukder",
+  "talukdar", "bhuyan", "bhuiya", "khandaker", "khandker", "khondokar", "akter", "akhter",
+  "aktar", "khatun", "nasrin", "sultana", "parvin", "parveen", "yesmin", "yasmin",
+  "jahan", "afroza", "rokeya", "uddin", "uddim", "udin", "siddique", "siddiqui",
+  "siddiqi", "zaman", "zamal", "jamal", "jamil", "kamal", "kamruzzaman", "mostafa",
+  "mustafa", "moshiur", "monir", "munir", "mizanur", "mizan", "mahfuz", "mahfuzur",
+  "shafiq", "shafique", "rafiq", "rafique", "tariq", "tarique", "towhid", "tawhid",
+  "nazrul", "nazmul", "naimul", "nayeem", "naeem", "sabbir", "shakib", "shakil",
+  "sohel", "sohail", "rasel", "rakib", "rakibul", "jubayer", "jubair", "sajib",
+  "sajeeb", "tanvir", "tanveer", "tanjil", "ashraf", "ashiq", "atiqur", "atikur",
+  "ariful", "anisur", "anisul", "asadul", "asaduzzaman", "jasim", "jashim", "ahammed",
+  "farid", "farida", "faruk", "faruque", "forhad", "farhan", "raihan", "reyhan",
+  "ridwan", "rizwan", "mahin", "mehedi", "mahdi", "masud", "masood", "mashud",
+  "shahriar", "shariar", "shohag", "emon", "imran", "imon", "abrar", "arafat",
+  "sajjad", "sakib", "salman", "shahin", "shaheen", "shameem", "shamim", "shohel",
+  "shuvo", "shubho", "zayed", "tamim", "tanmoy", "khan", "malik", "qureshi",
+  "ansari", "abbasi", "bhatti", "gilani", "butt", "warraich", "awan", "zahid",
+  "gujjar", "rajput", "baloch", "pathan", "khattak", "wazir", "mengal", "marri",
+  "bugti", "soomro", "memon", "jatoi", "bhutto", "zardari", "akhtar", "aslam",
+  "ashfaq", "iftikhar", "ijaz", "javed", "jawed", "pervez", "parvez", "shahid",
+  "shahzad", "shoaib", "waqar", "wasim", "younas", "younis", "zubair", "zafar",
+  "zaheer", "zeeshan", "zohaib", "nadeem", "naveed", "noman", "kashif", "adnan",
+  "asif", "atif", "bilal", "faisal", "furqan", "haris", "haroon", "irfan",
+  "kamran", "khalid", "mudassar", "mujahid", "munawar", "qasim", "rashid", "rehan",
+  "saad", "saqib", "shakeel", "talha", "umair", "usman", "waleed", "yasir",
   ],
 };
 
